@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petroleum Engineer Jobs - Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 2rem; background: #1a1a2e; color: #eee; }
+        h1 { color: #e94560; }
+        h2 { color: #a2d2ff; margin-top: 2rem; }
+        .delta { font-size: 1.2rem; margin: 1rem 0; }
+        .delta span { margin-right: 1rem; padding: 0.25rem 0.5rem; border-radius: 4px; }
+        .delta-up { color: #4ade80; }
+        .delta-down { color: #f87171; }
+        .chart-container { position: relative; height: 300px; margin: 2rem 0; max-width: 900px; }
+    </style>
+</head>
+<body>
+    <h1>Petroleum Engineer Jobs - Texas & Colorado</h1>
+    <p>Query: <strong>petroleum engineer</strong></p>
+
+    <h2>Change vs Previous Scrape</h2>
+    <div class="delta">
+        <span class="delta-up">+3 Texas</span>
+        <span class="delta-up">+3 Colorado</span>
+    </div>
+
+    <h2>Job Count Over Time</h2>
+    <div class="chart-container">
+        <canvas id="lineChart"></canvas>
+    </div>
+
+    <h2>Latest Counts by Location</h2>
+    <div class="chart-container">
+        <canvas id="barChart"></canvas>
+    </div>
+
+    <script>
+        const lineCtx = document.getElementById('lineChart').getContext('2d');
+        new Chart(lineCtx, {
+            type: 'line',
+            data: {
+                labels: ["2026-03-11 14:59", "2026-03-12 02:59", "2026-03-12 14:59", "2026-03-13 02:59", "2026-03-13 14:59", "2026-03-14 02:59", "2026-03-14 14:59", "2026-03-15 02:59", "2026-03-15 14:59", "2026-03-16 02:59", "2026-03-16 14:59", "2026-03-17 02:59", "2026-03-17 14:59", "2026-03-18 02:59"],
+                datasets: [{"label": "Texas", "data": [180, 183, 186, 189, 192, 195, 198, 201, 204, 207, 210, 213, 216, 219], "borderColor": "rgb(65, 105, 225)", "tension": 0.2}, {"label": "Colorado", "data": [40, 43, 46, 49, 52, 55, 58, 61, 64, 67, 70, 73, 76, 79], "borderColor": "rgb(34, 139, 34)", "tension": 0.2}]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#333' }, ticks: { color: '#aaa' } },
+                    x: { grid: { color: '#333' }, ticks: { color: '#aaa', maxRotation: 45 } }
+                },
+                plugins: {
+                    legend: { labels: { color: '#eee' } }
+                }
+            }
+        });
+
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ["Texas", "Colorado"],
+                datasets: [{
+                    label: 'Job Count',
+                    data: [219, 79],
+                    backgroundColor: ['rgba(65, 105, 225, 0.7)', 'rgba(34, 139, 34, 0.7)'],
+                    borderColor: ['rgb(65, 105, 225)', 'rgb(34, 139, 34)'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#333' }, ticks: { color: '#aaa' } },
+                    x: { grid: { color: '#333' }, ticks: { color: '#aaa' } }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
